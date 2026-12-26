@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101713">
+<title>Fit Journey | 12-Week Fitness Tracker</title>
+<style>
+:root{--bg:#0d1411;--panel:#151f1a;--panel2:#1b2922;--line:#2b3b32;--text:#edf5ef;--muted:#a4b5a9;--green:#a7f36b;--green2:#d4ffad;--orange:#ffc27a;--red:#ff8f8f;--shadow:0 14px 40px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 90% -10%,#24402c 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:24px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.02em}.logo{width:40px;height:40px;border-radius:13px;background:var(--green);color:#142014;display:grid;place-items:center;font-size:22px;font-weight:900}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:12px}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-bottom:18px}.hero-main,.hero-side,.card{background:linear-gradient(145deg,#19261f,#121b16);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.hero-main{padding:28px;position:relative;overflow:hidden}.eyebrow{color:var(--green);text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:.15em}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.03;margin:12px 0}.hero p{color:var(--muted);max-width:580px;margin:0 0 20px}.hero-stats{display:flex;gap:22px;flex-wrap:wrap}.stat strong{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.hero-side{padding:22px;display:flex;flex-direction:column;justify-content:space-between}.ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) var(--progress,0%),#304238 0);margin:8px auto 12px;position:relative}.ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#17231c}.ring b{position:relative;font-size:24px}.hero-side h3{text-align:center;margin:0}.hero-side p{text-align:center;color:var(--muted);font-size:12px;margin:3px 0 12px}
+.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--green);color:#172114;font-weight:800}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.small{padding:7px 10px;font-size:12px;border-radius:9px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;margin:8px 0}.tab{white-space:nowrap;border:1px solid var(--line);background:#121b16;color:var(--muted);padding:9px 14px;border-radius:999px}.tab.active{background:var(--green);color:#142014;border-color:var(--green);font-weight:800}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 12px}.section-head h2{margin:0;font-size:22px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1.5fr .8fr;gap:18px}.card{padding:20px}.day-title{display:flex;justify-content:space-between;gap:10px;align-items:start}.day-title h2{margin:0;font-size:24px}.tag{font-size:11px;color:var(--green);border:1px solid #527345;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.exercise{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border-bottom:0}.num{width:34px;height:34px;border-radius:11px;background:#26372d;color:var(--green);display:grid;place-items:center;font-weight:800}.exercise h3{margin:0;font-size:15px}.meta{color:var(--muted);font-size:12px;margin-top:3px}.actions{display:flex;gap:7px;align-items:center}.check{accent-color:var(--green);width:19px;height:19px}.link{color:var(--green2);font-size:12px;text-decoration:none;border:1px solid #3b5943;border-radius:9px;padding:7px 9px}.link:hover{background:#263b2c}
+.side-stack{display:grid;gap:14px;align-content:start}.side-card{background:#17231c;border:1px solid var(--line);border-radius:18px;padding:17px}.side-card h3{margin:0 0 10px}.muted{color:var(--muted)}.timer{font-size:40px;font-weight:800;letter-spacing:.04em;text-align:center;margin:8px}.timer-controls{display:flex;gap:8px;justify-content:center}.macro{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.macro:last-child{border:0}
+.day-nav{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:14px 0}.day-btn{border:1px solid var(--line);border-radius:12px;padding:9px 4px;background:#121b16;color:var(--muted);text-align:center}.day-btn b{display:block;color:var(--text);font-size:12px}.day-btn span{font-size:10px}.day-btn.active{border-color:var(--green);background:#243628}.day-btn.done:after{content:"✓";display:block;color:var(--green);font-size:12px}
+.progress-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;background:#0e1711;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text)}.field textarea{resize:vertical;font:inherit}.statbox{background:#17231c;border:1px solid var(--line);border-radius:12px;padding:12px}.statbox b{display:block;font-size:20px;color:var(--green)}.statbox span{font-size:11px;color:var(--muted)}.journal-table{width:100%;border-collapse:collapse;font-size:12px;min-width:850px}.journal-table th,.journal-table td{padding:9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.journal-table th{color:var(--green2);font-weight:700}.journal-table td{color:var(--muted)}.field{margin-bottom:10px}
+.history{display:flex;gap:8px;flex-wrap:wrap}.history-item{font-size:12px;background:#223328;border:1px solid #3a5740;border-radius:10px;padding:7px 10px;color:var(--green2)}
+.note{font-size:12px;color:var(--muted);line-height:1.55}
+.muscle-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.anatomy-card{background:#0b100e;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center;overflow:hidden}.anatomy-card h3{margin:0 0 8px;font-size:12px;letter-spacing:.12em;color:var(--green2)}.anatomy-stage{position:relative;width:100%;max-width:390px;margin:0 auto;aspect-ratio:550/1024;border-radius:10px;overflow:hidden;background:#101412}.anatomy-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}.muscle-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.muscle-part{fill:#809086;fill-opacity:.07;stroke:#e3eee6;stroke-opacity:.22;stroke-width:2;vector-effect:non-scaling-stroke;transition:fill .2s,fill-opacity .2s,filter .2s,stroke-opacity .2s}.muscle-part.active{fill:#ff2538;fill-opacity:.72;stroke:#ffd1d4;stroke-opacity:.98;filter:drop-shadow(0 0 5px #ff2538aa)}.anatomy-caption{font-size:10px;color:var(--muted);margin:8px 0 0}.muscle-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.legend-chip{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px}.legend-dot{width:9px;height:9px;border-radius:50%;background:#405348;border:1px solid #819487}.legend-dot.active{background:#ff4d55;border-color:#ffb1b4}.muscle-summary{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.muscle-chip{border:1px solid #784047;background:#351d22;color:#ffb1b4;border-radius:999px;padding:5px 9px;font-size:11px}
+@media(max-width:700px){.muscle-layout{grid-template-columns:1fr 1fr;gap:8px}.anatomy-card{padding:7px}.anatomy-card h3{font-size:10px}.anatomy-caption{font-size:9px}}@media(max-width:420px){.muscle-layout{grid-template-columns:1fr}.anatomy-stage{max-width:300px}}.notice{border-left:3px solid var(--orange);padding:10px 12px;background:#2b251b;border-radius:0 10px 10px 0;color:#f3d8b5;font-size:12px;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px}
+.hidden{display:none!important}
+@media(max-width:800px){.hero,.grid{grid-template-columns:1fr}.hero-side{min-height:220px}.side-stack{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.wrap{padding:16px 13px 42px}.hero-main{padding:22px}.card{padding:15px}.side-stack{grid-template-columns:1fr}.exercise{grid-template-columns:34px 1fr auto;gap:8px}.actions{flex-direction:column;align-items:end}.day-nav{gap:4px}.day-btn{padding:8px 2px}.day-btn b{font-size:11px}.day-btn span{font-size:9px}.progress-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand"><div class="logo">↗</div><div>FIT JOURNEY<small>12-week strength · stamina · physique</small></div></div><div class="pill">START · 01 JAN 2027</div></header>
+<section class="hero">
+ <div class="hero-main"><div class="eyebrow">Your personal training companion</div><h1>Build strength.<br><span style="color:var(--green)">Move better.</span></h1><p>A practical, beginner-friendly plan for a lean athletic physique. Train with purpose, track the basics and let consistency do the work.</p>
+ <div class="hero-stats"><div class="stat"><strong>45 min</strong><span>Session target</span></div><div class="stat"><strong>6 PM</strong><span>Usual gym time</span></div><div class="stat"><strong>12 weeks</strong><span>Training block</span></div></div></div>
+ <div class="hero-side"><div><div class="ring" id="weekRing"><b id="weekPct">0%</b></div><h3 id="weekProgressTitle">Weekly consistency</h3><p id="weekProgressText">Complete your first session to start.</p></div><button class="btn" onclick="selectToday()">Open today's workout</button></div>
+</section>
+<div class="section-head"><div><h2>Your weekly plan</h2><p>Choose a day to see the workout, instructions and set targets.</p></div><span class="pill">45-minute target</span></div>
+<div class="day-nav" id="dayNav"></div>
+<div class="grid">
+ <main class="card">
+  <div class="day-title"><div><div class="eyebrow" id="dayType">STRENGTH</div><h2 id="dayName">Monday · Push</h2><p class="muted" id="dayFocus">Chest · shoulders · triceps</p></div><span class="tag" id="dayDuration">~45 MIN</span></div>
+  <div class="notice" id="dayNote">Warm up first. Use a load that leaves about 2–3 good reps in reserve. Technique comes before weight.</div>
+  <div id="exerciseList"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:15px;flex-wrap:wrap"><div><b id="doneCount">0 / 5 completed</b><div class="muted" style="font-size:12px">Tick an exercise after completing its working sets.</div></div><button class="btn secondary" onclick="resetDay()">Reset this day</button></div>
+ </main>
+ <aside class="side-stack">
+  <div class="side-card"><h3>⏱ Session timer</h3><div class="timer" id="timer">45:00</div><div class="timer-controls"><button class="btn small" onclick="startTimer()">Start</button><button class="btn secondary small" onclick="pauseTimer()">Pause</button><button class="btn secondary small" onclick="resetTimer()">Reset</button></div><p class="note">Use this as a guide, not a race. If you need extra rest to keep good form, take it.</p></div>
+  <div class="side-card"><h3>Daily nutrition targets</h3><div class="macro"><span>Calories</span><b>~2,300 kcal</b></div><div class="macro"><span>Protein</span><b>150–170 g</b></div><div class="macro"><span>Carbs</span><b>~250 g</b></div><div class="macro"><span>Fat</span><b>~70 g</b></div><p class="note">Starting estimates. Adjust using 2–3 weeks of average weight, waist and gym performance.</p></div>
+  <div class="side-card"><h3>45-minute structure</h3><div class="macro"><span>Warm-up</span><b>5 min</b></div><div class="macro"><span>Strength</span><b>30 min</b></div><div class="macro"><span>Cardio / finisher</span><b>5 min</b></div><div class="macro"><span>Cool-down</span><b>5 min</b></div><p class="note">Some strength days may need a little longer. Keep the quality of reps; don't rush rest periods.</p></div>
+ </aside>
+</div>
+<section class="section-head"><div><h2>Muscle activity map</h2><p>Check off an exercise to highlight its primary working muscles in red. Switch the date to review previous sessions.</p></div><span class="pill" id="muscleMapDate">TODAY</span></section>
+<div class="card muscle-map-card">
+ <div class="muscle-layout">
+  <div class="anatomy-card"><h3>FRONT · ANTERIOR</h3><div class="anatomy-stage"><img src="./anatomy-front.jpg" alt="Detailed front-view human muscular anatomy" loading="lazy"><svg class="muscle-overlay" viewBox="0 0 550 1024" preserveAspectRatio="none" aria-label="Interactive front muscle regions">
+ <g data-muscle="shoulders"><path class="muscle-part" d="M177 178 Q196 153 229 169 L258 199 L241 253 Q213 275 183 250 L160 220Z"/><path class="muscle-part" d="M373 178 Q354 153 321 169 L292 199 L309 253 Q337 275 367 250 L390 220Z"/></g>
+ <g data-muscle="chest"><path class="muscle-part" d="M202 225 Q236 196 273 226 L274 319 Q237 346 199 313 Q182 273 202 225Z"/><path class="muscle-part" d="M348 225 Q314 196 277 226 L276 319 Q313 346 351 313 Q368 273 348 225Z"/></g>
+ <g data-muscle="biceps"><path class="muscle-part" d="M159 267 Q181 264 194 293 L207 384 Q197 415 178 405 L151 328Z"/><path class="muscle-part" d="M391 267 Q369 264 356 293 L343 384 Q353 415 372 405 L399 328Z"/></g>
+ <g data-muscle="core"><path class="muscle-part" d="M228 322 Q250 310 273 323 L272 514 Q248 533 226 510Z"/><path class="muscle-part" d="M322 322 Q300 310 277 323 L278 514 Q302 533 324 510Z"/></g>
+ <g data-muscle="quads"><path class="muscle-part" d="M199 505 Q230 484 270 512 L263 720 Q235 748 202 710 L183 585Z"/><path class="muscle-part" d="M351 505 Q320 484 280 512 L287 720 Q315 748 348 710 L367 585Z"/></g>
+ <g data-muscle="calves"><path class="muscle-part" d="M205 752 Q229 739 253 758 L248 925 Q228 948 208 919Z"/><path class="muscle-part" d="M345 752 Q321 739 297 758 L302 925 Q322 948 342 919Z"/></g>
+ </svg></div><p class="anatomy-caption">Chest · deltoids · biceps · abdominals · quadriceps · calves</p></div>
+  <div class="anatomy-card"><h3>BACK · POSTERIOR</h3><div class="anatomy-stage"><img src="./anatomy-back.jpg" alt="Detailed back-view human muscular anatomy" loading="lazy"><svg class="muscle-overlay" viewBox="0 0 550 1024" preserveAspectRatio="none" aria-label="Interactive back muscle regions">
+ <g data-muscle="shoulders"><path class="muscle-part" d="M185 177 Q211 153 246 173 L273 208 L246 270 Q214 274 181 243 L163 215Z"/><path class="muscle-part" d="M365 177 Q339 153 304 173 L277 208 L304 270 Q336 274 369 243 L387 215Z"/></g>
+ <g data-muscle="triceps"><path class="muscle-part" d="M154 268 Q177 260 194 292 L208 386 Q199 415 178 403 L150 326Z"/><path class="muscle-part" d="M396 268 Q373 260 356 292 L342 386 Q351 415 372 403 L400 326Z"/></g>
+ <g data-muscle="back"><path class="muscle-part" d="M226 205 Q250 188 273 214 L270 434 Q248 472 213 443 L192 295Z"/><path class="muscle-part" d="M324 205 Q300 188 277 214 L280 434 Q302 472 337 443 L358 295Z"/></g>
+ <g data-muscle="glutes"><path class="muscle-part" d="M216 448 Q247 423 273 449 L272 555 Q245 584 211 553 L198 493Z"/><path class="muscle-part" d="M334 448 Q303 423 277 449 L278 555 Q305 584 339 553 L352 493Z"/></g>
+ <g data-muscle="hamstrings"><path class="muscle-part" d="M207 557 Q238 541 269 563 L261 752 Q237 779 209 743 L192 640Z"/><path class="muscle-part" d="M343 557 Q312 541 281 563 L289 752 Q313 779 341 743 L358 640Z"/></g>
+ <g data-muscle="calves"><path class="muscle-part" d="M207 763 Q232 747 255 770 L249 925 Q229 950 209 920Z"/><path class="muscle-part" d="M343 763 Q318 747 295 770 L301 925 Q321 950 341 920Z"/></g>
+ </svg></div><p class="anatomy-caption">Trapezius · lats · triceps · glutes · hamstrings · calves</p></div>
+ </div>
+ <div class="muscle-legend"><span class="legend-chip"><i class="legend-dot active"></i> Trained on selected date</span><span class="legend-chip"><i class="legend-dot"></i> Not logged</span></div>
+ <div class="muscle-summary" id="muscleSummary"><span class="muted" style="font-size:12px">Complete an exercise to see the muscles highlighted here.</span></div>
+ <p class="note" style="margin-top:12px">The red overlays mark the main muscle groups associated with your completed exercises. They are an exercise-tracking guide, not a clinical anatomy reference.</p>
+</div>
+<section class="section-head"><div><h2>Progress journal</h2><p>Log daily habits and weekly measurements. You can edit a date by saving it again.</p></div></section>
+<div class="card">
+ <div class="progress-grid">
+  <div class="field"><label for="journalDate">Entry date</label><input id="journalDate" type="date"></div>
+  <div class="field"><label for="weight">Weight (kg)</label><input id="weight" type="number" step=".1" min="0" placeholder="e.g. 85"></div>
+  <div class="field"><label for="waist">Waist (cm)</label><input id="waist" type="number" step=".1" min="0" placeholder="e.g. 90"></div>
+  <div class="field"><label for="bench">Bench press working weight (kg)</label><input id="bench" type="number" step=".5" min="0" placeholder="e.g. 30"></div>
+  <div class="field"><label for="calories">Calories (kcal)</label><input id="calories" type="number" min="0" placeholder="e.g. 2300"></div>
+  <div class="field"><label for="protein">Protein (g)</label><input id="protein" type="number" min="0" placeholder="e.g. 160"></div>
+  <div class="field"><label for="sleep">Sleep (hours)</label><input id="sleep" type="number" step=".1" min="0" max="24" placeholder="e.g. 7.5"></div>
+  <div class="field"><label for="steps">Steps</label><input id="steps" type="number" min="0" placeholder="e.g. 8000"></div>
+  <div class="field"><label for="workout">Training today</label><select id="workout"><option value="">Select</option><option>Push</option><option>Pull</option><option>Legs</option><option>Upper body</option><option>Cardio + core</option><option>Mobility / recovery</option><option>Rest day</option></select></div>
+  <div class="field"><label for="duration">Workout duration (min)</label><input id="duration" type="number" min="0" placeholder="e.g. 45"></div>
+  <div class="field"><label for="energy">Energy (1–5)</label><select id="energy"><option value="">Select</option><option value="1">1 · Very low</option><option value="2">2 · Low</option><option value="3">3 · Okay</option><option value="4">4 · Good</option><option value="5">5 · Excellent</option></select></div>
+  <div class="field"><label for="soreness">Muscle soreness (1–5)</label><select id="soreness"><option value="">Select</option><option value="1">1 · None</option><option value="2">2 · Mild</option><option value="3">3 · Moderate</option><option value="4">4 · High</option><option value="5">5 · Very high</option></select></div>
+ </div>
+ <div class="field"><label for="journalNotes">Notes (mood, exercise details, PRs, anything unusual)</label><textarea id="journalNotes" rows="3" placeholder="e.g. Chest press 25 kg; felt stronger; missed protein target."></textarea></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="saveEntry()">Save journal entry</button><button class="btn secondary" onclick="clearJournalForm()">Clear form</button></div>
+ <div class="section-head" style="margin-top:24px"><div><h3 style="margin:0">Your data & trends</h3><p>These summaries update from the entries saved in this browser.</p></div></div>
+ <div class="progress-grid" id="journalStats"></div>
+ <div style="margin-top:18px"><b>Weight trend</b><div id="weightTrend" style="margin-top:8px;overflow:hidden"></div></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><button class="btn secondary" onclick="exportCSV()">↓ Export CSV</button><button class="btn secondary" onclick="exportBackup()">↓ Full backup (JSON)</button><label class="btn secondary" for="restoreFile">↑ Restore backup</label><input id="restoreFile" type="file" accept=".json,application/json" style="display:none" onchange="importBackup(event)"></div>
+ <p class="note" style="margin-top:10px">Your entries stay in this browser unless you export them. Download a JSON backup regularly and store it in Google Drive / OneDrive. CSV is useful for Excel, Sheets and data analysis.</p>
+ <div style="margin-top:20px"><b>Saved journal entries</b><div id="history" style="margin-top:9px;overflow-x:auto"><span class="muted">No entries yet.</span></div></div>
+</div>
+<section class="section-head"><div><h2>Your 12-week progression</h2><p>Build gradually. You don't need to max out or train to failure.</p></div></section>
+<div class="card">
+ <div class="macro"><span><b>Weeks 1–4 · Foundation</b><br><span class="muted">Learn technique, start with 2–3 sets, keep 2–3 reps in reserve.</span></span><span class="tag">JAN</span></div>
+ <div class="macro"><span><b>Weeks 5–8 · Build</b><br><span class="muted">When all reps are clean, add a small amount of weight or 1–2 reps.</span></span><span class="tag">FEB</span></div>
+ <div class="macro"><span><b>Weeks 9–12 · Consolidate</b><br><span class="muted">Maintain good form, progress steadily and compare photos, waist and strength.</span></span><span class="tag">MAR</span></div>
+ <p class="note">If a week feels unusually hard, repeat the previous week's loads. Recovery is part of training.</p>
+</div>
+<section class="section-head"><div><h2>Training principles</h2><p>Keep these in mind every time you enter the gym.</p></div></section>
+<div class="card note">
+ <p><b style="color:var(--text)">Warm up:</b> 5 minutes easy treadmill/cycle, then 1–2 lighter practice sets for your first big lift.</p>
+ <p><b style="color:var(--text)">Effort:</b> Finish most sets feeling you could still do 2–3 clean reps. Stop if technique breaks down or you feel sharp pain.</p>
+ <p><b style="color:var(--text)">Rest:</b> Around 90–120 seconds for compound lifts and 60–90 seconds for smaller exercises. Rest longer if needed.</p>
+ <p><b style="color:var(--text)">Recovery:</b> Wednesday and Saturday are easier conditioning days; Sunday is recovery. You do not need hard training every day.</p>
+ <p><b style="color:var(--text)">Safety:</b> Ask a qualified gym trainer to check unfamiliar lifts, especially Romanian deadlifts and split squats. Stop for chest pain, faintness or unusual breathlessness.</p>
+ <div class="notice">Your calorie and protein numbers are estimates, not medical advice. If you have a medical condition or have been advised to limit protein/exercise, check with your clinician before following the targets.</div>
+</div>
+<footer>Made for your January–March 2027 fitness journey · Your journal stays in this browser until you export a backup.</footer>
+</div>
+<script>
+const days=[
+{name:"Monday · Push",short:"Mon",type:"STRENGTH",focus:"Chest · shoulders · triceps",duration:"~45 MIN",note:"Keep shoulder blades stable on presses. Use controlled reps and stop 2–3 reps before failure.",items:[
+["Machine chest press","3 × 8–12","Chest · triceps","Sit with handles around mid-chest. Keep feet planted, press without locking elbows, then return slowly."],
+["Incline dumbbell press","2 × 8–12","Upper chest · shoulders","Set bench to a slight incline. Lower dumbbells beside upper chest; press up smoothly without clanging them."],
+["Seated shoulder press","2 × 8–12","Shoulders · triceps","Brace your core. Press overhead in a comfortable range; don't arch your lower back."],
+["Dumbbell lateral raise","2 × 12–15","Side delts","Use light weights. Raise arms out to the sides to about shoulder height; avoid swinging."],
+["Rope triceps pushdown","2 × 10–15","Triceps","Keep elbows close to your sides. Straighten arms, separate rope ends slightly, return with control."]]},
+{name:"Tuesday · Pull",short:"Tue",type:"STRENGTH",focus:"Back · rear shoulders · biceps",duration:"~45 MIN",note:"Pull with your elbows rather than shrugging. Keep your torso steady.",items:[
+["Lat pulldown","3 × 8–12","Lats · upper back","Set thighs under pads. Pull bar toward upper chest with elbows down; don't swing or pull behind your neck."],
+["Seated cable row","3 × 8–12","Mid-back","Sit tall, pull handle toward lower ribs and squeeze shoulder blades gently. Return without rounding hard."],
+["Chest-supported row","2 × 10–12","Upper back","Keep chest on the pad. Pull elbows back, pause briefly, lower slowly."],
+["Face pull","2 × 12–15","Rear delts · upper back","Set rope around face height. Pull toward forehead with elbows high; use a light load."],
+["Dumbbell curl","2 × 10–12","Biceps","Keep elbows near your sides. Curl without rocking your torso; lower slowly."]]},
+{name:"Wednesday · Cardio + core",short:"Wed",type:"CONDITIONING",focus:"Aerobic fitness · trunk stability",duration:"~40–45 MIN",note:"Keep cardio at a pace where you can speak in short sentences. This is not an all-out day.",items:[
+["Brisk treadmill walk","15 min","Cardio","Walk at a pace that raises your breathing but still lets you talk. Increase incline only if comfortable."],
+["Stationary bike","8 min","Cardio","Use light-to-moderate resistance and pedal smoothly. Avoid sprinting in the first weeks."],
+["Dead bug","2 × 8 each side","Core","Lie on your back, brace gently, lower opposite arm and leg without letting your lower back arch."],
+["Front plank","2 × 20–30 sec","Core","Elbows under shoulders. Keep a straight line from head to heels; stop before hips sag."],
+["Bird dog","2 × 8 each side","Core · stability","On hands and knees, extend opposite arm and leg while keeping hips level; move slowly."]]},
+{name:"Thursday · Legs",short:"Thu",type:"STRENGTH",focus:"Quads · hamstrings · glutes · calves",duration:"~45 MIN",note:"Start conservatively. Use a range of motion you can control without pain.",items:[
+["Leg press","3 × 8–12","Quads · glutes","Set feet about shoulder-width. Lower until comfortable while keeping hips down; press through whole foot."],
+["Goblet squat","2 × 8–12","Quads · glutes","Hold one dumbbell at chest. Sit between hips, keep heels down and knees tracking over toes."],
+["Seated leg curl","2 × 10–15","Hamstrings","Align knees with machine pivot. Curl heels down/back, pause, then return slowly."],
+["Leg extension","2 × 10–15","Quads","Align knees with machine pivot. Extend smoothly without kicking; lower under control."],
+["Standing calf raise","2 × 12–15","Calves","Rise onto the balls of your feet, pause at the top and lower through a comfortable stretch."]]},
+{name:"Friday · Upper body",short:"Fri",type:"STRENGTH",focus:"Chest · back · shoulders · arms",duration:"~45 MIN",note:"Moderate effort today. Avoid turning every set into a maximum effort set.",items:[
+["Incline chest press machine","2 × 8–12","Chest","Adjust seat so handles start near upper chest. Press smoothly and return with control."],
+["Neutral-grip lat pulldown","2 × 8–12","Back","Use a comfortable grip. Drive elbows down and avoid leaning far back."],
+["Cable row","2 × 10–12","Back","Keep torso still, pull to lower ribs and control the return."],
+["Lateral raise","2 × 12–15","Shoulders","Choose a light load and raise without momentum."],
+["Hammer curl","2 × 10–12","Biceps · forearms","Hold dumbbells with palms facing inward; curl without swinging."],
+["Cable triceps pressdown","2 × 10–12","Triceps","Keep upper arms still and extend elbows smoothly."]]},
+{name:"Saturday · Easy cardio + mobility",short:"Sat",type:"CONDITIONING",focus:"Stamina · mobility · recovery",duration:"~35–45 MIN",note:"Easy day. You should finish feeling better, not exhausted.",items:[
+["Incline treadmill walk","15–20 min","Cardio","Start flat or at a gentle incline. Keep a conversational pace and hold rails only if needed for balance."],
+["Easy stationary bike","5–8 min","Cardio","Pedal at a comfortable pace with light resistance."],
+["Hip flexor stretch","2 × 20 sec each side","Mobility","Half-kneel, gently tuck pelvis and shift forward until you feel a mild front-hip stretch."],
+["Chest doorway stretch","2 × 20 sec","Mobility","Place forearm on doorframe and gently turn away; keep stretch mild, not painful."],
+["Thoracic rotations","2 × 8 each side","Mobility","On hands and knees, rotate one arm toward ceiling while following it with your eyes."]]},
+{name:"Sunday · Recovery",short:"Sun",type:"RECOVERY",focus:"Rest · easy movement",duration:"20–30 MIN OPTIONAL",note:"No lifting required. Recovery is part of the plan; skip even the walk if you need rest.",items:[
+["Easy outdoor walk","20–30 min","Active recovery","Walk at a relaxed pace. You should be able to hold a full conversation."],
+["Gentle full-body mobility","5–10 min","Mobility","Move gently through comfortable ranges. No bouncing or forcing stretches."]]}
+];
+const STORE="fitJourney2027_v1";
+let state=JSON.parse(localStorage.getItem(STORE)||'{"checks":{},"entries":[]}');
+state.entries=state.entries||[];state.checks=state.checks||{};state.dailyChecks=state.dailyChecks||{};state.muscleLog=state.muscleLog||{};
+let selected=0,seconds=2700,tick=null;
+function save(){localStorage.setItem(STORE,JSON.stringify(state))}
+function renderNav(){document.getElementById("dayNav").innerHTML=days.map((d,i)=>`<button class="day-btn ${i===selected?'active':''} ${isDone(i)?'done':''}" onclick="selectDay(${i})"><b>${d.short}</b><span>${d.type==="STRENGTH"?"Lift":d.type==="RECOVERY"?"Rest":"Cardio"}</span></button>`).join("");}
+function currentLogDate(){return document.getElementById("journalDate")?.value||new Date().toISOString().slice(0,10)}
+function sessionKey(date=currentLogDate(),day=selected){return date+"_"+day}
+function checkedForDay(day=selected,date=currentLogDate()){return state.dailyChecks[sessionKey(date,day)]||[]}
+function isDone(i){return checkedForDay(i).length===days[i].items.length}
+function selectDay(i){selected=i;render()}
+function selectToday(){let d=(new Date().getDay()+6)%7;selectDay(d)}
+function render(){
+ const d=days[selected],checks=checkedForDay();
+ document.getElementById("dayType").textContent=d.type;document.getElementById("dayName").textContent=d.name;document.getElementById("dayFocus").textContent=d.focus;document.getElementById("dayDuration").textContent=d.duration;document.getElementById("dayNote").textContent=d.note;
+ document.getElementById("exerciseList").innerHTML=d.items.map((x,i)=>`<div class="exercise"><div class="num">${String(i+1).padStart(2,"0")}</div><div><h3>${x[0]}</h3><div class="meta">${x[1]} · ${x[2]}</div><div class="note" style="margin-top:5px">${x[3]}</div></div><div class="actions"><a class="link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x[0]+' proper form tutorial')}" aria-label="Find video demonstration for ${x[0]}">▶ Demo</a><input class="check" type="checkbox" ${checks.includes(i)?'checked':''} onchange="toggleExercise(${i},this.checked)" aria-label="Mark ${x[0]} complete"></div></div>`).join("");
+ document.getElementById("doneCount").textContent=`${checks.length} / ${d.items.length} completed`;
+ renderNav();renderWeek();renderMuscleMap();
+}
+function musclesForExercise(x){
+ const name=(x[0]||"").toLowerCase(),group=(x[2]||"").toLowerCase(),t=name+" "+group,m=[];
+ if(/chest|pec/.test(t))m.push("chest");
+ if(/shoulder|delt|lateral raise/.test(t))m.push("shoulders");
+ if(/bicep|curl/.test(t))m.push("biceps");
+ if(/tricep|pressdown|pushdown/.test(t))m.push("triceps");
+ if(/back|lat|row|pulldown/.test(t))m.push("back");
+ if(/quad|leg press|squat|leg extension/.test(t))m.push("quads");
+ if(/hamstring|leg curl|romanian deadlift|rdl/.test(t))m.push("hamstrings");
+ if(/glute|hip thrust/.test(t))m.push("glutes");
+ if(/calf/.test(t))m.push("calves");
+ if(/core|plank|dead bug|bird dog/.test(t))m.push("core");
+ if(/walk|bike|cardio|treadmill/.test(t))m.push("cardio");
+ if(/stretch|mobility|rotation/.test(t))m.push("mobility");
+ return [...new Set(m)];
+}
+function toggleExercise(i,v){
+ const date=currentLogDate(),key=sessionKey(date,selected),a=state.dailyChecks[key]||[];
+ state.dailyChecks[key]=v?[...new Set([...a,i])]:a.filter(n=>n!==i);
+ const logs=state.muscleLog[date]||[];
+ const exercise=days[selected].items[i];
+ state.muscleLog[date]=v?[...logs.filter(x=>!(x.day===days[selected].name&&x.exercise===exercise[0])),{day:days[selected].name,exercise:exercise[0],muscles:musclesForExercise(exercise)}]:logs.filter(x=>!(x.day===days[selected].name&&x.exercise===exercise[0]));
+ save();render();renderJournal();
+}
+function renderMuscleMap(){
+ const date=currentLogDate(),logs=state.muscleLog[date]||[],active=[...new Set(logs.flatMap(x=>x.muscles||[]))];
+ document.getElementById("muscleMapDate").textContent=date;
+ document.querySelectorAll(".muscle-part").forEach(el=>el.classList.toggle("active",active.includes(el.parentElement.getAttribute("data-muscle"))));
+ const names={chest:"Chest",shoulders:"Shoulders",biceps:"Biceps",triceps:"Triceps",back:"Back",quads:"Quadriceps",hamstrings:"Hamstrings",glutes:"Glutes",calves:"Calves",core:"Core"};
+ document.getElementById("muscleSummary").innerHTML=active.length?active.map(k=>`<span class="muscle-chip">${names[k]||k}</span>`).join(""):'<span class="muted" style="font-size:12px">No completed exercises logged for this date yet.</span>';
+}
+function resetDay(){const date=currentLogDate(),key=sessionKey(date,selected);state.dailyChecks[key]=[];state.muscleLog[date]=(state.muscleLog[date]||[]).filter(x=>x.day!==days[selected].name);save();render();renderJournal()}
+function renderWeek(){
+ const ref=new Date(currentLogDate()+"T12:00:00"),monday=new Date(ref);monday.setDate(ref.getDate()-((ref.getDay()+6)%7));
+ let count=0;for(let i=0;i<7;i++){const d=new Date(monday);d.setDate(monday.getDate()+i);const key=d.toISOString().slice(0,10);if(checkedForDay(i,key).length===days[i].items.length)count++}
+ const pct=Math.round(count/7*100);document.getElementById("weekRing").style.setProperty("--progress",pct+"%");document.getElementById("weekPct").textContent=pct+"%";document.getElementById("weekProgressText").textContent=count?`${count} of 7 days completed this week.`:"Complete your first session to start."
+}
+function updateTimer(){let m=Math.floor(seconds/60),s=seconds%60;document.getElementById("timer").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+function startTimer(){if(tick)return;tick=setInterval(()=>{if(seconds>0){seconds--;updateTimer()}else{pauseTimer();alert("45-minute session timer complete. Great work!")}},1000)}
+function pauseTimer(){clearInterval(tick);tick=null}
+function resetTimer(){pauseTimer();seconds=2700;updateTimer()}
+const journalFields=["weight","waist","bench","calories","protein","sleep","steps","workout","duration","energy","soreness","journalNotes"];
+function clearJournalForm(){journalFields.forEach(id=>document.getElementById(id).value="")}
+function saveEntry(){
+ const date=document.getElementById("journalDate").value||new Date().toISOString().slice(0,10);
+ const entry={date};journalFields.forEach(id=>entry[id]=document.getElementById(id).value.trim());
+ if(!journalFields.some(id=>entry[id])){alert("Add at least one data point before saving.");return}
+ state.entries=state.entries.filter(e=>e.date!==date);state.entries.push(entry);state.entries.sort((a,b)=>b.date.localeCompare(a.date));save();renderJournal();clearJournalForm();document.getElementById("journalDate").value=date;
+}
+function csvCell(v){let s=String(v??"");return '"'+s.replace(/"/g,'""')+'"'}
+function downloadFile(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
+function exportCSV(){const cols=["date",...journalFields,"muscleGroupsTrained","completedExercises"],dates=[...new Set([...state.entries.map(e=>e.date),...Object.keys(state.muscleLog)])].sort(),rows=[cols,...dates.map(date=>{const e=state.entries.find(x=>x.date===date)||{},logs=state.muscleLog[date]||[];return [...cols.slice(0,-2).map(k=>e[k]??""),[...new Set(logs.flatMap(x=>x.muscles||[]))].join("; "),logs.map(x=>x.exercise).join("; ")]})];if(!dates.length){alert("There are no journal entries to export yet.");return}downloadFile("fit-journey-progress.csv","\uFEFF"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n"),"text/csv;charset=utf-8")}
+function exportBackup(){const payload={app:"Fit Journey",version:2,exportedAt:new Date().toISOString(),state};downloadFile("fit-journey-backup-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(payload,null,2),"application/json")}
+function importBackup(event){const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result),incoming=data.state||data;if(!Array.isArray(incoming.entries)||!incoming.checks)throw new Error("This file does not look like a Fit Journey backup.");if(!confirm("Restore this backup? It will replace the journal and workout checkmarks currently saved in this browser."))return;state={...incoming,checks:incoming.checks||{},dailyChecks:incoming.dailyChecks||{},muscleLog:incoming.muscleLog||{},entries:incoming.entries||[]};save();render();renderJournal();alert("Backup restored successfully.")}catch(err){alert("Could not restore backup: "+err.message)}finally{event.target.value=""}};reader.readAsText(file)}
+function renderJournal(){
+ const sorted=state.entries.slice().sort((a,b)=>a.date.localeCompare(b.date)),valid=key=>sorted.filter(e=>e[key]!==undefined&&e[key]!=="").map(e=>Number(e[key])).filter(Number.isFinite);
+ const weights=valid("weight"),waists=valid("waist"),proteins=valid("protein"),sessions=Object.values(state.muscleLog).filter(logs=>logs&&logs.length).length;
+ const delta=weights.length>1?(weights[weights.length-1]-weights[0]).toFixed(1)+" kg":"—";
+ const avgProtein=proteins.length?(proteins.reduce((a,b)=>a+b,0)/proteins.length).toFixed(0)+" g":"—";
+ const stats=[["Weight change",delta],["Latest waist",waists.length?waists[waists.length-1]+" cm":"—"],["Average protein",avgProtein],["Logged training days",sessions]];
+ document.getElementById("journalStats").innerHTML=stats.map(x=>`<div class="statbox"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("");
+ const trend=document.getElementById("weightTrend"),points=sorted.filter(e=>e.weight!==undefined&&e.weight!=="");
+ if(points.length<2){trend.innerHTML='<p class="note">Add at least two weight entries to see a trend line.</p>'}else{const vals=points.map(e=>Number(e.weight)),min=Math.min(...vals)-1,max=Math.max(...vals)+1,coords=vals.map((v,i)=>{const x=20+i*560/(vals.length-1),y=110-(v-min)/(max-min)*85;return `${x},${y}`}).join(" ");trend.innerHTML=`<svg viewBox="0 0 600 135" role="img" aria-label="Body weight trend chart" style="width:100%;max-width:650px;background:#0e1711;border-radius:12px"><line x1="20" y1="112" x2="580" y2="112" stroke="#405348"/><polyline points="${coords}" fill="none" stroke="#a7f36b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${vals.map((v,i)=>{const x=20+i*560/(vals.length-1),y=110-(v-min)/(max-min)*85;return `<circle cx="${x}" cy="${y}" r="4" fill="#d4ffad"/>`}).join("")}<text x="20" y="130" fill="#a4b5a9" font-size="10">${points[0].date}</text><text x="580" y="130" text-anchor="end" fill="#a4b5a9" font-size="10">${points[points.length-1].date}</text></svg>`}
+ const keys=["date","weight","waist","bench","calories","protein","sleep","steps","workout","duration","energy","soreness","journalNotes"],labels=["Date","Weight kg","Waist cm","Bench kg","kcal","Protein g","Sleep h","Steps","Workout","Minutes","Energy","Soreness","Notes"];
+ const history=document.getElementById("history");const dates=[...new Set([...sorted.map(e=>e.date),...Object.keys(state.muscleLog)])].sort().reverse();
+ history.innerHTML=dates.length?`<table class="journal-table"><thead><tr>${[...labels,"Muscles trained","Exercises completed"].map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${dates.map(date=>{const e=sorted.find(x=>x.date===date)||{date},logs=state.muscleLog[date]||[],muscles=[...new Set(logs.flatMap(x=>x.muscles||[]))].join(", "),exercises=logs.map(x=>x.exercise).join(", ");return `<tr>${keys.map(k=>`<td>${String(e[k]??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</td>`).join("")}<td>${muscles}</td><td>${exercises}</td></tr>`}).join("")}</tbody></table>`:'<span class="muted">No entries yet.</span>';
+}
+document.getElementById("journalDate").value=new Date().toISOString().slice(0,10);
+document.getElementById("journalDate").addEventListener("change",()=>{render();renderMuscleMap()});
+render();renderJournal();renderMuscleMap();updateTimer();
+</script>
+</body>
+</html>
