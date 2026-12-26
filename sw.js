@@ -1,7 +1,8 @@
-const CACHE_NAME = 'fit-journey-v1';
+const CACHE_NAME = 'fit-journey-v2';
 const ASSETS = [
   './',
   './index.html',
+  './style.css',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
